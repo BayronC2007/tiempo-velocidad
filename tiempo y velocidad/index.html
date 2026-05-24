@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Velocidad y Tiempo</title>
+</head>
+<body>
+
+    <h1>Cálculo de Velocidad y Tiempo</h1>
+
+    <table border="1">
+
+        <tr>
+            <td>Distancia (metros)</td>
+            <td>
+                <input type="number" id="id-distancia">
+            </td>
+        </tr>
+
+        <tr>
+            <td>Tiempo (segundos)</td>
+            <td>
+                <input type="number" id="id-tiempo">
+            </td>
+        </tr>
+
+        <tr>
+            <td>Velocidad (m/s)</td>
+            <td>
+                <input type="number" id="id-velocidad">
+            </td>
+        </tr>
+
+    </table>
+
+    <br>
+
+    <button id="id-btn-velocidad">
+        Calcular Velocidad
+    </button>
+
+    <button id="id-btn-tiempo">
+        Calcular Tiempo
+    </button>
+
+    <h2>Resultado</h2>
+
+    <textarea id="id-resultado" rows="5" cols="40"></textarea>
+
+    <script>
+
+        const txtDistancia = document.getElementById('id-distancia')
+        const txtTiempo = document.getElementById('id-tiempo')
+        const txtVelocidad = document.getElementById('id-velocidad')
+
+        const btnVelocidad = document.getElementById('id-btn-velocidad')
+        const btnTiempo = document.getElementById('id-btn-tiempo')
+
+        const txtResultado = document.getElementById('id-resultado')
+
+
+        // FUNCION PARA CALCULAR VELOCIDAD
+        function calcularVelocidad() {
+
+            let distancia = Number(txtDistancia.value)
+            let tiempo = Number(txtTiempo.value)
+
+            // Evitar division por 0
+            if (tiempo <= 0) {
+
+                txtResultado.value =
+                    'ERROR: El tiempo debe ser mayor que 0 segundos'
+
+                return
+            }
+
+            let velocidad = distancia / tiempo
+
+            txtResultado.value =
+                'Velocidad = ' + velocidad.toFixed(2) + ' m/s'
+        }
+
+
+
+        // FUNCION PARA CALCULAR TIEMPO
+        function calcularTiempo() {
+
+            let distancia = Number(txtDistancia.value)
+            let velocidad = Number(txtVelocidad.value)
+
+            // Evitar division por 0
+            if (velocidad <= 0) {
+
+                txtResultado.value =
+                    'ERROR: La velocidad debe ser mayor que 0 m/s'
+
+                return
+            }
+
+            let tiempo = distancia / velocidad
+
+            txtResultado.value =
+                'Tiempo = ' + tiempo.toFixed(2) + ' segundos'
+        }
+
+
+        btnVelocidad.addEventListener('click', calcularVelocidad)
+
+        btnTiempo.addEventListener('click', calcularTiempo)
+
+    </script>
+
+</body>
+</html>
